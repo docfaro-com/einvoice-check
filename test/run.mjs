@@ -1,0 +1,11 @@
+import { spawnSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+const run = (...a) => spawnSync(process.execPath, ['bin/einvoice-check.mjs', ...a], { encoding: 'utf8' });
+let r = run('samples/xrechnung-beispiel.xml');
+assert.equal(r.status, 0); assert.match(r.stdout, /RE-2026-0418/); assert.match(r.stdout, /0 error/);
+r = run('samples/xrechnung-fehlerhaft.xml');
+assert.equal(r.status, 1); assert.match(r.stdout, /BR-DE-15/);
+r = run('samples/xrechnung-fehlerhaft.xml', '--json');
+const j = JSON.parse(r.stdout); assert.equal(j[0].errors, 5);
+r = run('samples/nope.xml'); assert.equal(r.status, 2);
+console.log('4 tests passed');

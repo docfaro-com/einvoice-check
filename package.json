@@ -1,0 +1,19 @@
+{
+  "name": "einvoice-check",
+  "version": "0.1.0",
+  "description": "Command-line pre-check for EU e-invoices: XRechnung, ZUGFeRD / Factur-X XML, Peppol UBL, FatturaPA, Facturae, KSeF. Prints a summary and EN 16931 rule findings; exits non-zero on errors, so it fits CI.",
+  "keywords": ["xrechnung", "zugferd", "factur-x", "peppol", "en16931", "e-invoice", "e-rechnung", "cli", "validator"],
+  "license": "MIT",
+  "author": "Docfaro (https://docfaro.com)",
+  "type": "module",
+  "bin": { "einvoice-check": "./bin/einvoice-check.mjs" },
+  "files": ["bin", "samples", "README.md", "LICENSE"],
+  "engines": { "node": ">=22.12" },
+  "repository": { "type": "git", "url": "git+https://github.com/docfaro-com/einvoice-check.git" },
+  "homepage": "https://github.com/docfaro-com/einvoice-check#readme",
+  "scripts": { "test": "node test/run.mjs" },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.8",
+    "eu-einvoice-reader": "^0.1.1"
+  }
+}

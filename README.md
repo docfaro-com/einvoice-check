@@ -27,6 +27,8 @@ samples/xrechnung-fehlerhaft.xml  [ubl]
   5 error(s), 0 warning(s)
 ```
 
+Each finding links to a page that explains the rule, the business term and how to fix it (for example `https://docfaro.com/rules/br-de-15/`).
+
 Options: `--lang de|en|fr`, `--json`, `--strict` (warnings also fail). Exit codes: 0 clean, 1 errors found, 2 file unreadable.
 
 ### In GitHub Actions

@@ -41,7 +41,7 @@ for (const file of files) {
     const i = res.invoice;
     entry.summary = { standard: res.profile?.standard, profile: res.profile?.profile, number: i.number, issueDate: i.issueDate, seller: i.seller?.name, buyer: i.buyer?.name, currency: i.currency, payable: i.totals?.payable, lines: i.lines?.length };
     const rep = validateEn16931(bytes, { parser, lang });
-    entry.findings = rep.findings.filter((f) => f.status !== 'pass').map((f) => ({ rule: f.rule, term: f.term, severity: f.severity, status: f.status, message: f.message, fix: f.fix }));
+    entry.findings = rep.findings.filter((f) => f.status !== 'pass').map((f) => ({ rule: f.rule, term: f.term, severity: f.severity, status: f.status, message: f.message, fix: f.fix, url: /^B[RT]-/i.test(f.rule || '') ? `https://docfaro.com/rules/${f.rule.toLowerCase()}/` : undefined }));
   } else {
     entry.findings = checkInvoice(res, lang).filter((c) => c.status !== 'pass').map((c) => ({ rule: c.rule, severity: c.status, status: c.status, message: c.message }));
   }
@@ -57,7 +57,7 @@ else for (const e of out) {
   console.log(`${e.file}  [${e.format}]`);
   for (const [k, v] of Object.entries(e.summary)) if (v !== undefined && v !== '') console.log(`  ${k}: ${v}`);
   if (e.findings.length === 0) console.log('  no findings');
-  for (const f of e.findings) { console.log(`  ${(f.severity || f.status).toUpperCase().padEnd(7)} ${f.rule}  ${f.message}`); if (f.fix) console.log(`          fix: ${f.fix}`); }
+  for (const f of e.findings) { console.log(`  ${(f.severity || f.status).toUpperCase().padEnd(7)} ${f.rule}  ${f.message}`); if (f.fix) console.log(`          fix: ${f.fix}`); if (/^B[RT]-/i.test(f.rule || '')) console.log(`          more: https://docfaro.com/rules/${f.rule.toLowerCase()}/`); }
   console.log(`  ${e.errors} error(s), ${e.warnings} warning(s)`);
 }
 process.exit(worst);

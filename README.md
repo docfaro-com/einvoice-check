@@ -43,6 +43,10 @@ Options: `--lang de|en|fr`, `--json`, `--strict` (warnings also fail). Exit code
 
 It re-implements the common EN 16931 and XRechnung rules in JavaScript. It does not run the XSD or the official Schematron and it does not verify signatures, so it does not replace the [KoSIT validator](https://github.com/itplr-kosit/validator). Use it as a fast first check.
 
+### Errors are not all equal (German guidance, October 2026)
+
+The German finance ministry's letter of 15 October 2026 (Rn. 22-23, [PDF](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf?__blob=publicationFile&v=2)) separates format errors (the file is not valid UBL/CII) from business-rule errors (an EN 16931 or XRechnung rule such as BR-CO-16 fails). A file with a business-rule error but no format error is still an e-invoice for VAT purposes if all mandatory VAT details are present and correct. So for invoices you *receive*, treat a finding as "check these fields", not "this invoice is void". For invoices you *send*, keep failing the build: the buyer's system may still reject them. Issuing dates by country, with sources: [docfaro.com/e-invoicing-deadlines/](https://docfaro.com/e-invoicing-deadlines/).
+
 ## Develop
 
 ```sh
